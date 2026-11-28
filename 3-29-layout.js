@@ -24,3 +24,5 @@ var o=window.chc;
 window.chc=chc=function(n){var h=o(n);if(!IM[n])return h;return h.replace(/<span class="ci">[\s\S]*?<\/svg><\/span>/,'<span class="ci ph2"><img src="'+IM[n]+'" alt="" loading="lazy" width="54" height="54"></span>')};
 if(typeof v!=='undefined'&&v=='home')render();
 })();
+
+var s=document.createElement('script');s.src='35-1-voice.js';document.head.appendChild(s);
