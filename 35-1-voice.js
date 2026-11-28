@@ -146,6 +146,7 @@ document.addEventListener('click',function(e){
  try{
   var el=e.target.closest&&e.target.closest('#lang,summary,.card');
   if(!el||(el.tagName=='SUMMARY'&&!el.parentNode.classList.contains('g')))return;
+  if(el.tagName=='SUMMARY'&&el.parentNode.open)return;
   var k=key(el);
   if(!k||(!SEG[k]&&!FM[k]))return;
   play(k);
