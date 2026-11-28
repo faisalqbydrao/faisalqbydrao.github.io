@@ -54,14 +54,21 @@ window.go=go=function(x){
  if(lk=='fy'&&x=='readc'){return}
  return _g.apply(this,arguments);
 };
-function apply(){
- if(typeof window.__fqRoleP!=='function')return;
- window.__fqRoleP().then(function(c){
-  var lk=c&&c.username?yearLock(c.username):null;
-  if(lk!==window.__fqYearLock){window.__fqYearLock=lk;if(typeof v!=='undefined'&&v=='home')render()}
- });
+function setLock(lk){
+ if(lk===window.__fqYearLock)return;
+ window.__fqYearLock=lk;
+ if(typeof v!=='undefined'&&v=='home')render();
 }
-apply();
+var lastT=null;
+function tick(){
+ var t=null;try{t=localStorage.getItem('fq_token')}catch(e){}
+ if(t&&t!==lastT&&typeof window.__fqRoleP==='function'){
+  lastT=t;
+  window.__fqRoleP().then(function(c){if(c&&c.username)setLock(yearLock(c.username))});
+ }
+ setTimeout(tick,800);
+}
+tick();
 if(typeof v!=='undefined'&&v=='home')render();
 }catch(e){console.error('yearlock',e)}
 })();
