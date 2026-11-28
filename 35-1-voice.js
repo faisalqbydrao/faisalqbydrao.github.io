@@ -30,3 +30,5 @@ document.addEventListener('click',function(e){
  }catch(x){}
 },true);
 })();
+
+document.addEventListener('click',function(e){try{var b=e.target.closest&&e.target.closest('#lang');if(!b)return;var w=/^English/.test(b.textContent.trim())?'2-langen.mp3':'1-langar.mp3';if(window.__la)window.__la.pause();window.__la=new Audio('voice/'+w);var p=window.__la.play();if(p&&p.catch)p.catch(function(){})}catch(x){}},true);
