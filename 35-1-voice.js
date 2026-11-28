@@ -29,6 +29,11 @@ document.addEventListener('click',function(e){
   var k=key(el);if(!k||!FM[k])return;
   if(au){au.pause()}
   au=new Audio('voice2/'+FM[k]);
+  au.preload='auto';
+  au.playbackRate=1.5;
+  au.preservesPitch=true;
+  au.mozPreservesPitch=true;
+  au.webkitPreservesPitch=true;
   var p=au.play();if(p&&p.catch)p.catch(function(){});
  }catch(x){}
 },true);
