@@ -109,7 +109,7 @@ function prime(){
   PRIMED=true;
   try{var b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
  }
- if(!BUF)load();
+ if(!BUF){if(AB)decode();else load();}
 }
 function fallback(k){
  try{
