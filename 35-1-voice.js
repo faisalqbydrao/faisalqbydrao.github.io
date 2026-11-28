@@ -21,15 +21,16 @@ function key(el){
  if(/^Renal block 123 - /.test(s))return 'renal-reading';
  if(/^SAQ, TBL/.test(s))return 'cases-all-subjects';
  return NM[s]||null}
-var au=null;
+var au=null, cache={};
+Object.keys(FM).forEach(function(k){var a=new Audio('voice2/'+FM[k]);a.preload='auto';cache[k]=a;});
 document.addEventListener('click',function(e){
  try{
   var el=e.target.closest&&e.target.closest('#lang,summary,.card');
   if(!el||(el.tagName=='SUMMARY'&&!el.parentNode.classList.contains('g')))return;
   var k=key(el);if(!k||!FM[k])return;
   if(au){au.pause()}
-  au=new Audio('voice2/'+FM[k]);
-  au.preload='auto';
+  au=cache[k];
+  au.currentTime=0;
   au.playbackRate=1.5;
   au.preservesPitch=true;
   au.mozPreservesPitch=true;
