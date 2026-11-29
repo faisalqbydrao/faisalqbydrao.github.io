@@ -42,4 +42,8 @@ function summ(){
 function boot(){var a=document.getElementById('app');if(!a){setTimeout(boot,300);return}
  new MutationObserver(function(){if(!document.getElementById('fqfin'))add();summ()}).observe(a,{childList:true,subtree:true});add();summ()}
 boot();
+// Phone: keep the floating Admin/Logout bar from covering the page bottom
+try{var ps=document.createElement('style');ps.textContent='body:has(#fqb){padding-bottom:72px}';document.head.appendChild(ps)}catch(e){}
+// Owner/admin progress never counts: clear any local progress whenever the owner leaves a quiz
+try{var _ro=window.render;if(typeof _ro==='function'){window.render=render=function(){try{if(window.__fqrole==='owner'&&v!=='quiz'){var ks=[];for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('fq_prog_v1_')===0)ks.push(k)}ks.forEach(function(k){localStorage.removeItem(k)})}}catch(e){}return _ro.apply(this,arguments)}}}catch(e){}
 }catch(e){console.error('fin',e)}})();
