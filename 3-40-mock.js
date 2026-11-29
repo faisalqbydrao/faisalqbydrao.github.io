@@ -83,18 +83,18 @@ window.quiz=quiz=function(){
 var Q=window.__fqmk={mk:mk,TOTAL:TOTAL,ar:ar};
 var _res=res;
 window.res=res=function(){
- var m=Q.mk(cur);
+ var m=window.__fqmk.mk(cur);
  if(!m)return _res();
- used=Math.round(Q.TOTAL-left);
+ used=Math.round(window.__fqmk.TOTAL-left);
  var h=_res();
  h=h.replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MA\b/,m.t).replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MB\b/,m.t);
- if(window.timeup)h=h.replace(/<button class="btn" onclick="start\(\)">[^<]*<\/button>/,'<p class="mklk">'+(Q.ar()?'الوقت خلص والامتحان اتقفل. تم تسليم إجاباتك تلقائيًا.':'Time is up and the exam is closed. Your answers were submitted automatically.')+'</p>');
+ if(window.timeup)h=h.replace(/<button class="btn" onclick="start\(\)">[^<]*<\/button>/,'<p class="mklk">'+(window.__fqmk.ar()?'الوقت خلص والامتحان اتقفل. تم تسليم إجاباتك تلقائيًا.':'Time is up and the exam is closed. Your answers were submitted automatically.')+'</p>');
  return h;
 };
 var _render=render;
 window.render=render=function(){
  _render.apply(this,arguments);
- if(Q.mk(cur))setTimeout(function(){var b=document.querySelector('.fqban');if(b)b.remove()},0);
+ if(window.__fqmk.mk(cur))setTimeout(function(){var b=document.querySelector('.fqban');if(b)b.remove()},0);
 };
 if(typeof v!=='undefined'&&v=='home')render();
 }catch(e){console.error('mock',e)}
