@@ -1,24 +1,31 @@
 // Finish exam button: always reachable in every exam (chapters and Lab Mocks). Display only.
+// Two-tap confirm inside the page (no native dialog, which can freeze some browsers).
 (function(){try{
-var _r=window.render;
 function ar(){return typeof L!=='undefined'&&L=='ar'}
+var armed=0,tmr=null;
+function label(b,un){
+ if(!armed)b.textContent=ar()?'إنهاء الاختبار وعرض النتيجة':'Finish exam & see score';
+ else b.textContent=(ar()?'اضغط مرة أخرى للتأكيد':'Tap again to confirm')+(un>0?' · '+un+(ar()?' بدون إجابة':' unanswered'):'');
+}
+function left(){var n=0;for(var i=0;i<D.length;i++)if(ans[i]===undefined)n++;return n}
 function add(){
  try{
-  if(v!=='quiz'||typeof endv!=='undefined'&&endv)return;
+  if(v!=='quiz'||(typeof endv!=='undefined'&&endv)){armed=0;return}
   if(document.getElementById('fqfin'))return;
   var nb=[].slice.call(document.querySelectorAll('#app button')).filter(function(b){return /nextq/.test(b.getAttribute('onclick')||'')})[0];
   if(!nb)return;
   var host=nb.parentNode;
   var b=document.createElement('button');b.id='fqfin';b.className='btn';
   b.style.cssText='width:100%;margin-top:10px;background:#b91c1c;color:#fff';
-  b.textContent=ar()?'إنهاء الاختبار وعرض النتيجة':'Finish exam & see score';
+  label(b,0);
   b.onclick=function(){
-   var un=D.length-Object.keys(ans).filter(function(k){return ans[k]!==undefined}).length;
-   var m=ar()?('سيتم إنهاء الاختبار.'+(un>0?' لديك '+un+' سؤال بدون إجابة.':'')+' هل تريد المتابعة؟'):('Finish the exam now?'+(un>0?' You have '+un+' unanswered question'+(un>1?'s':'')+'.':''));
-   if(confirm(m))finish();
+   if(!armed){armed=1;label(b,left());clearTimeout(tmr);tmr=setTimeout(function(){armed=0;var x=document.getElementById('fqfin');if(x)label(x,0)},6000);return}
+   armed=0;clearTimeout(tmr);window.finish();
   };
   host.parentNode.insertBefore(b,host.nextSibling);
  }catch(e){}
 }
-window.render=render=function(){var r=_r.apply(this,arguments);setTimeout(add,0);return r};
+function boot(){var a=document.getElementById('app');if(!a){setTimeout(boot,300);return}
+ new MutationObserver(function(){if(!document.getElementById('fqfin'))add()}).observe(a,{childList:true,subtree:true});add()}
+boot();
 }catch(e){console.error('fin',e)}})();
