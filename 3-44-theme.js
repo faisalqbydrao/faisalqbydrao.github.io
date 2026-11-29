@@ -13,7 +13,7 @@ function sys(){try{return matchMedia('(prefers-color-scheme: dark)').matches?'da
 function cur(){return root.getAttribute('data-theme')||sys()}
 var s0=stored();if(s0==='dark'||s0==='light')root.setAttribute('data-theme',s0);
 var st=document.createElement('style');
-st.textContent='@media (max-width:480px){header .hr{gap:5px}#fqmute{padding:6px 6px!important}#fqtheme{padding:6px 6px!important}#lang{padding:6px 9px!important}}';
+st.textContent='@media (max-width:480px){header .hr{gap:4px}#fqmute{padding:6px 5px!important}#fqtheme{padding:6px 5px!important}#lang{padding:6px 8px!important}}';
 document.head.appendChild(st);
 var b=document.createElement('button');
 b.id='fqtheme';b.type='button';b.className='lang';
