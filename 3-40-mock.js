@@ -81,19 +81,19 @@ window.quiz=quiz=function(){
  return h;
 };
 var Q=window.__fqmk={mk:mk,TOTAL:TOTAL,ar:ar};
-var _res=res;
+var _res=res;window.__fqmk._res=_res;
 window.res=res=function(){
  var m=window.__fqmk.mk(cur);
- if(!m)return _res();
+ if(!m)return window.__fqmk._res();
  used=Math.round(window.__fqmk.TOTAL-left);
- var h=_res();
+ var h=window.__fqmk._res();
  h=h.replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MA\b/,m.t).replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MB\b/,m.t);
  if(window.timeup)h=h.replace(/<button class="btn" onclick="start\(\)">[^<]*<\/button>/,'<p class="mklk">'+(window.__fqmk.ar()?'الوقت خلص والامتحان اتقفل. تم تسليم إجاباتك تلقائيًا.':'Time is up and the exam is closed. Your answers were submitted automatically.')+'</p>');
  return h;
 };
-var _render=render;
+var _render=render;window.__fqmk._render=_render;
 window.render=render=function(){
- _render.apply(this,arguments);
+ window.__fqmk._render.apply(this,arguments);
  if(window.__fqmk.mk(cur))setTimeout(function(){var b=document.querySelector('.fqban');if(b)b.remove()},0);
 };
 if(typeof v!=='undefined'&&v=='home')render();
