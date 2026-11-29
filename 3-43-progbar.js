@@ -16,21 +16,26 @@ st.textContent='.card:has(.fqst){flex-wrap:wrap}'
 document.head.appendChild(st);
 function ld(){if(!ME)return{};try{return JSON.parse(localStorage.getItem('fq_prog_v1_'+ME.username)||'{}')}catch(e){return{}}}
 function isA(x){return Object.prototype.toString.call(x)==='[object Array]'}
-function stt(key,A){var p=A[key];if(!p||p.del||!p.a)return{n:0,c:0,w:0};
+function stt1(key,A){var p=A[key];if(!p||p.del||!p.a)return{n:0,c:0,w:0};
  var b=BANK[key],n=0,c=0;
  Object.keys(p.a).forEach(function(i){var q=b&&b[Number(i)];if(b&&!q)return;n++;
   if(q){var cor=q.a;if(isA(cor)?cor.indexOf(Number(p.a[i]))>=0:Number(p.a[i])===Number(cor))c++}});
  return{n:n,c:c,w:n-c}}
+function subs(key){var r=[];Object.keys(BANK).forEach(function(x){if(x.indexOf(key+'|')===0)r.push(x)});return r}
+function stt(key,A){var s=subs(key);if(!s.length)return stt1(key,A);
+ var t={n:0,c:0,w:0};s.forEach(function(k){var o=stt1(k,A);t.n+=o.n;t.c+=o.c;t.w+=o.w});return t}
+function tot(key){var s=subs(key);if(s.length){var n=0;s.forEach(function(k){n+=(BANK[k]||[]).length});return n}
+ return (BANK[key]&&BANK[key].length)||(MOCK[key]&&MOCK[key].n)||0}
 function load(k){if(LOD[k]||BANK[k])return;var m=MOCK[k];if(!m)return;LOD[k]=1;
  var s=document.createElement('script');s.src=m.s;
  s.onload=function(){var d=window[m.v]||[],im=window[m.v+'_IMGS']||{};
   d.forEach(function(q){if(q.i&&im[q.i])q.i=im[q.i]});if(d.length)BANK[k]=d;LOD[k]=0;deco()};
  s.onerror=function(){LOD[k]=0};document.head.appendChild(s)}
 function paint(card,key,A){
- var tot=(BANK[key]&&BANK[key].length)||(MOCK[key]&&MOCK[key].n)||0;if(!tot)return;
+ var T0=tot(key);if(!T0)return;
  var s=stt(key,A),box=card.querySelector('.fqst');
- var lbl=T('solved '+s.n+' of '+tot,'تم حل '+s.n+' من '+tot);
- var wc=Math.round(s.c*1000/tot)/10, ww=Math.round(s.w*1000/tot)/10;
+ var lbl=T('solved '+s.n+' of '+T0,'تم حل '+s.n+' من '+T0);
+ var wc=Math.round(s.c*1000/T0)/10, ww=Math.round(s.w*1000/T0)/10;
  var sig=lbl+'|'+wc+'|'+ww;
  if(!box){box=document.createElement('span');box.className='fqst';card.appendChild(box)}
  if(box.getAttribute('data-s')===sig)return;
@@ -42,8 +47,8 @@ function tidy(){document.querySelectorAll('button.card .mute').forEach(function(
 function deco(){
  if(!ME)return;var A=ld();
  document.querySelectorAll('button.card').forEach(function(b){
-  var m=(b.getAttribute('onclick')||'').match(/^start\((.+)\)$/);if(!m)return;
-  var key=m[1].replace(/['"]/g,'');
+  var m=(b.getAttribute('onclick')||'').match(/^(start|openSec)\((.+)\)$/);if(!m)return;
+  var key=(m[2]||'').replace(/['"]/g,'');
   if(MOCK[key]&&!BANK[key]){var p=A[key];if(p&&!p.del&&Object.keys(p.a||{}).length)load(key)}
   try{paint(b,key,A)}catch(e){}});
  try{tidy()}catch(e){}
