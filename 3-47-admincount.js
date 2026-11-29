@@ -1,7 +1,11 @@
 // Admin-only counter: how many distinct student accounts have ever logged in.
 // Shown inside the Admin panel (which only the owner/admin can open). Excludes owner/admin accounts.
+// Also counts every page open as one visit (server-side total) and shows the total in the same box.
 (function(){
 try{
+  var SB='https://ckltdtdrektkjupjywgd.supabase.co/rest/v1/rpc/',KY='sb_publishable_uzJ-tolS1O9xkr8SKC_EjQ_G5Tonit3';
+  function rpc(n,a){return fetch(SB+n,{method:'POST',keepalive:true,headers:{apikey:KY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json()})}
+  try{ rpc('log_visit',{}).catch(function(){}) }catch(e){}
   var EX=['abdulsalam','hady.holaiel','yarayara','ahmed.othman'];
   function upd(a){
     var l=a.querySelector('#fql'); if(!l)return;
@@ -20,6 +24,14 @@ try{
       c=document.createElement('div'); c.id='fqcnt';
       c.style.cssText='margin:6px 0 10px;padding:10px 12px;border-radius:10px;background:#ecfeff;border:1px solid #67e8f9;font:600 14px system-ui,sans-serif;color:#0f172a';
       l.parentNode.insertBefore(c,l);
+    }
+    var vc=a.querySelector('#fqvis');
+    if(!vc){
+      vc=document.createElement('div'); vc.id='fqvis';
+      vc.style.cssText=c.style.cssText; vc.style.marginTop='0'; vc.textContent='Total site visits: ...';
+      c.parentNode.insertBefore(vc,l);
+      var tk=null; try{tk=localStorage.getItem('fq_token')}catch(e){}
+      rpc('admin_visits',{t:tk}).then(function(r){ if(r&&r.ok)vc.textContent='Total site visits: '+r.n; else vc.textContent='Total site visits: unavailable'}).catch(function(){vc.textContent='Total site visits: unavailable'});
     }
     var txt='Student accounts that have logged in: '+n;
     if(c.textContent!==txt)c.textContent=txt;
