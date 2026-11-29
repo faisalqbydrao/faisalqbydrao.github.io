@@ -30,11 +30,13 @@ try{
     info.n++;info.last=ok?'ding':'fail';info.skipped='';
   }
   function isMock(){try{return String(cur)==='MA'||String(cur)==='MB'}catch(e){return false}}
+  function curIdx(){var c=[].slice.call(document.querySelectorAll('.qg .qn')),i;for(i=0;i<c.length;i++)if(c[i].classList.contains('cu'))return i;return -1}
   var _p=window.pick;
   window.pick=pick=function(j){
     try{
-      if(!isMock()&&typeof paused!=='undefined'&&!paused&&typeof ans!=='undefined'&&ans[qi]===undefined&&typeof D!=='undefined'&&D&&D[qi]){
-        var q=D[qi],A=[].concat(q.a),ok=A.indexOf(j)>=0||(q.b!==undefined&&j===q.b);
+      var k=curIdx();
+      if(k>=0&&!isMock()&&(typeof paused==='undefined'||!paused)&&typeof ans!=='undefined'&&ans[k]===undefined&&typeof D!=='undefined'&&D&&D[k]){
+        var q=D[k],A=[].concat(q.a),ok=A.indexOf(j)>=0||(q.b!==undefined&&j===q.b);
         tone(ok);
       }
     }catch(e){}
