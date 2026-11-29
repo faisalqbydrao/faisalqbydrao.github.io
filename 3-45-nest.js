@@ -5,7 +5,8 @@
 // It waits for the page engine, so it works no matter when this file lands.
 (function(){try{
 var T=function(e,a){return typeof L!=='undefined'&&L=='ar'?a:e};
-var FIRST=1;
+var FIRST=1,HT=0; // HT: user tapped a bar since the home screen was entered
+document.addEventListener('click',function(e){try{if(e.target&&e.target.closest&&e.target.closest('details.g>summary'))HT=1}catch(x){}},true);
 var st=document.createElement('style');
 st.textContent='details.g.fqsub{background:transparent!important;border:1px dashed var(--line)!important;border-radius:10px;margin:8px 0;padding:0 10px}'
 +'details.g.fqsub>summary{color:var(--ink)!important;font-weight:600;font-size:14.5px;padding:8px 2px}'
@@ -47,7 +48,7 @@ function build(){
 function hook(){
  if(typeof render!=='function'||render.__fqnest)return false;
  var _r=render;
- var w=function(){_r.apply(this,arguments);try{if(v=='home')build()}catch(e){}};
+ var w=function(){_r.apply(this,arguments);try{if(v=='home'){build();if(!HT)document.querySelectorAll('details.g').forEach(function(d){d.open=false})}else HT=0}catch(e){}};
  w.__fqnest=1;
  window.render=render=w;
  return true;
