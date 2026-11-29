@@ -16,8 +16,7 @@ st.textContent=
 document.head.appendChild(st);
 }catch(e){console.error('whitecards',e)}
 try{
-var s=document.createElement('script');
-s.src='3-43-progbar.js?v=1';
-document.head.appendChild(s);
+['3-43-progbar.js?v=1','3-44-theme.js?v=1'].forEach(function(src){
+var s=document.createElement('script');s.src=src;document.head.appendChild(s)});
 }catch(e){console.error('whitecards-load',e)}
 })();
