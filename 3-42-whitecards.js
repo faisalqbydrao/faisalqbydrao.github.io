@@ -17,7 +17,7 @@ st.textContent=
 document.head.appendChild(st);
 }catch(e){console.error('whitecards',e)}
 try{
-['3-43-progbar.js?v=2','3-44-theme.js?v=4','3-45-nest.js?v=2','3-46-back.js?v=2','3-47-admincount.js?v=2'].forEach(function(src){
+['3-43-progbar.js?v=2','3-44-theme.js?v=4','3-45-nest.js?v=2','3-46-back.js?v=2','3-47-admincount.js?v=3'].forEach(function(src){
 var s=document.createElement('script');s.src=src;document.head.appendChild(s)});
 }catch(e){console.error('whitecards-load',e)}
 })();
