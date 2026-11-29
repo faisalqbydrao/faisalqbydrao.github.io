@@ -5,7 +5,11 @@
 try{
   var SB='https://ckltdtdrektkjupjywgd.supabase.co/rest/v1/rpc/',KY='sb_publishable_uzJ-tolS1O9xkr8SKC_EjQ_G5Tonit3';
   function rpc(n,a){return fetch(SB+n,{method:'POST',keepalive:true,headers:{apikey:KY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json()})}
-  try{ rpc('log_visit',{}).catch(function(){}) }catch(e){}
+  // Count only student opens/logins (server checks the token belongs to fq001..fq200).
+  function tok(){try{return localStorage.getItem('fq_token')}catch(e){return null}}
+  function lv(t){try{rpc('log_visit',{t:t}).catch(function(){})}catch(e){}}
+  (function(){var t=tok(); if(t){lv(t);return}
+    var iv=setInterval(function(){var x=tok(); if(x){clearInterval(iv);lv(x)}},1000);})();
   var EX=['abdulsalam','hady.holaiel','yarayara','ahmed.othman'];
   function upd(a){
     var l=a.querySelector('#fql'); if(!l)return;
