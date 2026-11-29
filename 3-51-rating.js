@@ -14,6 +14,7 @@ st.textContent='#fqr{margin:26px 0 18px;padding:16px;border:1px solid var(--line
 +'#fqr .rr{display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;margin:5px 0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;cursor:pointer;text-align:start}'
 +'#fqr .rr:disabled{cursor:default;opacity:.9}#fqr .rr.on{border-color:var(--acc);background:rgba(14,124,134,.12)}'
 +'#fqr .rr .sx{color:#f59e0b;letter-spacing:2px;font-size:17px;white-space:nowrap;direction:ltr}#fqr .rr .sx i{color:#cbd5e1;font-style:normal}'
++'#fqr .rr .rl{display:flex;flex-direction:column;gap:1px}#fqr .rr .lb{font-size:13px;font-weight:700;color:var(--ink)}'
 +'#fqr .rr .ct{margin-inline-start:auto;font-weight:700;color:var(--mute);white-space:nowrap}'
 +'#fqr textarea{width:100%;box-sizing:border-box;min-height:84px;margin-top:12px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;resize:vertical}'
 +'#fqr .sd{margin-top:8px;padding:9px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:700;cursor:pointer}#fqr .sd:disabled{opacity:.6}'
@@ -28,6 +29,7 @@ st.textContent='#fqr{margin:26px 0 18px;padding:16px;border:1px solid var(--line
 +'#fqn button{padding:6px 10px;border:0;border-radius:8px;background:#334155;color:#fff;cursor:pointer;font-size:13px}';
 document.head.appendChild(st);
 var S=window.__fqrS=window.__fqrS||{c:null,mine:null,owner:false,sent:0,busy:0};
+var LB={5:['Excellent','ممتاز'],4:['Very good','جيد جدا'],3:['Good','جيد'],2:['Fair','مقبول'],1:['Poor','ضعيف']};
 function render(){
  var sec=document.getElementById('fqr');if(!sec)return;
  var c=S.c||{1:0,2:0,3:0,4:0,5:0},h='';
@@ -35,7 +37,7 @@ function render(){
  h+='<div class="rs">'+(S.owner?T('Owner view: ratings from students','عرض المالك: تقييمات الطلاب'):T('Tap your rating. You can change it any time.','اضغط على تقييمك. تقدر تغيره في أي وقت.'))+'</div>';
  for(var n=5;n>=1;n--){
   var s='';for(var i=1;i<=5;i++)s+=i<=n?'★':'<i>★</i>';
-  h+='<button type="button" class="rr'+(S.mine===n?' on':'')+'" data-n="'+n+'"'+(S.owner?' disabled':'')+'><span class="sx">'+s+'</span><span class="ct">'+(c[n]||0)+'</span></button>';
+  h+='<button type="button" class="rr'+(S.mine===n?' on':'')+'" data-n="'+n+'"'+(S.owner?' disabled':'')+'><span class="rl"><span class="lb">'+LB[n][ar()?1:0]+'</span><span class="sx">'+s+'</span></span><span class="ct">'+(c[n]||0)+'</span></button>';
  }
  if(!S.owner){
   h+='<textarea id="fqrt" maxlength="1000" placeholder="'+T('Write a note for Dr A.O (private, only he can read it)','اكتب ملاحظة للدكتور (خاصة، هو بس اللي يقراها)')+'"></textarea>';
