@@ -9,6 +9,7 @@ var st=document.createElement('style');
 st.textContent='.card:has(.fqst){flex-wrap:wrap}'
 +'.fqst{flex:0 0 100%;display:block;margin-top:9px}'
 +'.fqstl{display:block;text-align:right;font-size:13px;font-weight:700;color:#5d6f7e;margin:0 0 6px;line-height:1.4}'
++'.fqs1,.fqs2{display:block}.fqs2{font-size:12px;font-weight:700;margin-top:1px}.fqc{color:#15803d}.fqw{color:#b91c1c}'
 +'.fqbar{display:flex;width:100%;height:10px;border-radius:999px;overflow:hidden;background:#fff;border:1px solid #cbd5e1}'
 +'.fqbar i{display:block;height:100%;width:0;transition:width .35s}'
 +'.fqok{background:#16a34a}.fqno{background:#dc2626}'
@@ -34,13 +35,13 @@ function load(k){if(LOD[k]||BANK[k])return;var m=MOCK[k];if(!m)return;LOD[k]=1;
 function paint(card,key,A){
  var T0=tot(key);if(!T0)return;
  var s=stt(key,A),box=card.querySelector('.fqst');
- var lbl=T('solved '+s.n+' of '+T0,'تم حل '+s.n+' من '+T0);
+ var lbl=T('Solved '+s.n+' / '+T0,'تم حل '+s.n+' / '+T0),sub='<span class="fqc">'+s.c+' '+T('correct','صح')+'</span> · <span class="fqw">'+s.w+' '+T('wrong','غلط')+'</span>';
  var wc=Math.round(s.c*1000/T0)/10, ww=Math.round(s.w*1000/T0)/10;
- var sig=lbl+'|'+wc+'|'+ww;
+ var sig=lbl+'|'+s.c+'|'+s.w+'|'+wc+'|'+ww;
  if(!box){box=document.createElement('span');box.className='fqst';card.appendChild(box)}
  if(box.getAttribute('data-s')===sig)return;
  box.setAttribute('data-s',sig);
- box.innerHTML='<span class="fqstl">'+lbl+'</span><span class="fqbar"><i class="fqok" style="width:'+wc+'%"></i><i class="fqno" style="width:'+ww+'%"></i></span>';
+ box.innerHTML='<span class="fqstl"><span class="fqs1">'+lbl+'</span><span class="fqs2">'+sub+'</span></span><span class="fqbar"><i class="fqok" style="width:'+wc+'%"></i><i class="fqno" style="width:'+ww+'%"></i></span>';
 }
 function tidy(){document.querySelectorAll('button.card .mute').forEach(function(m){
  var t=m.textContent.replace(/\s*·\s*\d+\s*\/\s*\d+\s*(solved|تم حلها)\s*$/,'');if(t!==m.textContent)m.textContent=t})}
