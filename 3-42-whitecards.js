@@ -1,13 +1,23 @@
 // Stage 1: every item card (chapters, labs, mocks, blocks, subjects) is plain white with a
-// neutral border - no per-subject / per-block colour tints. The menu boxes keep their colours.
+// neutral border - no per-subject / per-block colour tints - in light AND dark theme.
+// Text inside a card is forced to the light-theme ink so it stays readable on white.
 // CSS only; no question content, order or answers are touched.
+// It also loads 3-43-progbar.js (the "solved X of Y" line + green/red bar).
 (function(){
 try{
 var st=document.createElement('style');
-st.textContent='.card,.card.off,details .card,details.g .card,details.g.a .card,details.g.b .card,details.g.c .card,details.g.d .card,details.g.bk .card,details.y1 .card,details.y1 button.card,button.card'
-+'{background:var(--card)!important;border:1px solid var(--line)!important;color:inherit!important}'
-+'.card:hover{border-color:var(--acc)!important}'
+st.textContent=
+'.card,.card.off,details .card,details.g .card,details.g.a .card,details.g.b .card,details.g.c .card,details.g.d .card,details.g.bk .card,details.y1 .card,details.y1 button.card,button.card'
++'{background:#fff!important;border:1px solid #d5dfe5!important;color:#12263a!important}'
++'.card b,.card .cl,.card .st:not(.go){color:#12263a!important}'
++'.card .mute{color:#5d6f7e!important}'
++'.card:hover{border-color:#0e7c86!important}'
 +'.card.off{opacity:.75}';
 document.head.appendChild(st);
 }catch(e){console.error('whitecards',e)}
+try{
+var s=document.createElement('script');
+s.src='3-43-progbar.js?v=1';
+document.head.appendChild(s);
+}catch(e){console.error('whitecards-load',e)}
 })();
