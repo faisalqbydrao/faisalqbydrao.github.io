@@ -5,7 +5,7 @@
 (function(){try{
 var SB='https://ckltdtdrektkjupjywgd.supabase.co/rest/v1/rpc/',KY='sb_publishable_uzJ-tolS1O9xkr8SKC_EjQ_G5Tonit3';
 function tok(){try{return localStorage.getItem('fq_token')}catch(e){return null}}
-function rpc(n,a){return fetch(SB+n,{method:'POST',headers:{apikey:KY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json()})}
+function rpc(n,a,k){k=k||0;return fetch(SB+n,{method:'POST',headers:{apikey:KY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){return r.json()}).catch(function(e){if(k>=2)throw e;return new Promise(function(r){setTimeout(r,700)}).then(function(){return rpc(n,a,k+1)})})}
 function ar(){return typeof L!=='undefined'&&L=='ar'}
 function T(e,a){return ar()?a:e}
 var st=document.createElement('style');
