@@ -12,6 +12,9 @@ function stored(){try{return localStorage.getItem(K)}catch(e){return null}}
 function sys(){try{return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}catch(e){return 'light'}}
 function cur(){return root.getAttribute('data-theme')||sys()}
 var s0=stored();if(s0==='dark'||s0==='light')root.setAttribute('data-theme',s0);
+var st=document.createElement('style');
+st.textContent='@media (max-width:480px){header .hr{gap:5px}#fqmute{padding:6px 6px!important}#fqtheme{padding:6px 6px!important}#lang{padding:6px 9px!important}}';
+document.head.appendChild(st);
 var b=document.createElement('button');
 b.id='fqtheme';b.type='button';b.className='lang';
 b.style.cssText='display:inline-flex;align-items:center;justify-content:center;padding:6px 12px;flex:0 0 auto;';
