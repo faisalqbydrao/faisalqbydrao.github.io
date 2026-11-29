@@ -21,6 +21,13 @@ try{
     return _go.apply(this,arguments);
   };
   window.fqBack=function(){
+    if(!stack.length)return;
+    try{
+      if(v==='quiz'&&(String(cur)==='MA'||String(cur)==='MB')&&!timeup){
+        var arq=(typeof L!=='undefined'&&L=='ar');
+        if(!window.confirm(arq?'متأكد إنك عايز تخرج من الامتحان؟':'Are you sure you want to leave the mock exam?'))return;
+      }
+    }catch(e){}
     var s=stack.pop(); if(!s)return;
     skip=true;
     try{ if(s.RB!==undefined)window.RB=s.RB; go(s.v); }finally{ skip=false; }
