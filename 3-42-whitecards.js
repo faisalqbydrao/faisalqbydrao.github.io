@@ -12,11 +12,12 @@ st.textContent=
 +'.card b,.card .cl,.card .st:not(.go){color:#12263a!important}'
 +'.card .mute{color:#5d6f7e!important}'
 +'.card:hover{border-color:#0e7c86!important}'
-+'.card.off{opacity:.75}';
++'.card.off{opacity:.75}'
++'.bk .card,details.g.bk .card{border:1px solid #d5dfe5!important}';
 document.head.appendChild(st);
 }catch(e){console.error('whitecards',e)}
 try{
-['3-43-progbar.js?v=1','3-44-theme.js?v=3'].forEach(function(src){
+['3-43-progbar.js?v=2','3-44-theme.js?v=3'].forEach(function(src){
 var s=document.createElement('script');s.src=src;document.head.appendChild(s)});
 }catch(e){console.error('whitecards-load',e)}
 })();
