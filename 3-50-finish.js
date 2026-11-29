@@ -25,7 +25,21 @@ function add(){
   host.parentNode.insertBefore(b,host.nextSibling);
  }catch(e){}
 }
+function summ(){
+ try{
+  if(v!=='res'||document.getElementById('fqsum'))return;
+  var app=document.getElementById('app');if(!app)return;
+  var el=[].slice.call(app.querySelectorAll('*')).filter(function(e){return e.children.length==0&&/^\s*\d+\s*\/\s*\d+\s*$/.test(e.textContent)})[0];
+  if(!el)return;
+  var m=el.textContent.match(/(\d+)\s*\/\s*(\d+)/),X=+m[1],N=+m[2],a=0;
+  for(var i=0;i<D.length;i++)if(ans[i]!==undefined)a++;
+  var Y=Math.max(0,a-X),Z=Math.max(0,N-a);
+  var p=document.createElement('p');p.id='fqsum';p.style.cssText='font-size:1.05rem;font-weight:600;margin:8px 0 14px;line-height:1.7';
+  p.innerHTML=ar()?('أجبت <span style="color:#15803d">'+X+' صح</span>، <span style="color:#b91c1c">'+Y+' غلط</span>، '+Z+' بدون إجابة.<br>درجتك: '+X+' / '+N):('You answered <span style="color:#15803d">'+X+' correct</span>, <span style="color:#b91c1c">'+Y+' wrong</span>, '+Z+' unanswered.<br>Your score: '+X+' / '+N);
+  el.parentNode.insertBefore(p,el.nextSibling);
+ }catch(e){}
+}
 function boot(){var a=document.getElementById('app');if(!a){setTimeout(boot,300);return}
- new MutationObserver(function(){if(!document.getElementById('fqfin'))add()}).observe(a,{childList:true,subtree:true});add()}
+ new MutationObserver(function(){if(!document.getElementById('fqfin'))add();summ()}).observe(a,{childList:true,subtree:true});add();summ()}
 boot();
 }catch(e){console.error('fin',e)}})();
