@@ -1,3 +1,19 @@
+/* compat guard: some patch files re-eval a function's own source with (0,eval).
+   Once another patch has wrapped res, that source is an anonymous "function(){...}",
+   which is a SyntaxError at statement position - it used to abort 8-fnd-data.js and
+   1-sec.js completely, so the FND block card and the year/section lists vanished.
+   Accept it as an expression, and keep window.res in sync when that is what it is. */
+(function(){try{
+var E=window.eval;
+window.eval=function(s){
+ if(typeof s==='string'&&/^\s*function\s*\(/.test(s)){
+  var fn=(0,E)('('+s+')');
+  try{if(typeof fn==='function'&&/\bcur\b/.test(s))window.res=fn}catch(e){}
+  return fn;
+ }
+ return (0,E)(s);
+};
+}catch(e){}})();
 // patch: multi-key answers, notes, reading section
 const NOTES={"142": "Booklet key: A (or none). Checked: PAH and penicillin are organic anions secreted mainly in the proximal tubule, and the distal tubule secretes K+ and H+. Of the four options only A is a secreted substance, so A is the best answer.", "161": "Booklet key: D (the booklet shows it with a typing error). Checked: with no ADH, the thick ascending limb dilutes the fluid and has the lowest osmolality, so D is correct.", "281": "Booklet key: C (B could also be correct according to Dr. Olena slides). Checked: pelvic splanchnic nerves carry the parasympathetic supply that contracts the detrusor, so damage causes difficulty in urination (retention). C is the correct answer.", "398": "Booklet key: A+B. Checked: thin limbs of the loop of Henle are simple squamous and the thick ascending limb is simple cuboidal, and counter-current multiplication involves both. A and B are both accepted as correct.", "428": "Booklet key: A & E (double keyed). Checked: the inner medulla (and its tip, the papilla) contains only thin limbs of the loop of Henle. A and E are both accepted as correct.", "568": "Booklet key: C or D (double keyed). Checked: WT1 is needed for the metanephric mesenchyme to respond to the ureteric bud, so a knockdown in embryonic life gives a reduced kidney (hypoplasia or agenesis). C is the correct answer.", "672": "Booklet key: B & E. Checked: strictly the bladder base in females lies against the vagina and cervix. The booklet double keys B and E, so both B and E are accepted as correct."},ALT={"398": 1, "428": 4, "672": 4};
 for(const k in NOTES)BR[k].x=NOTES[k];for(const k in ALT)BR[k].b=ALT[k];
