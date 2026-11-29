@@ -8,8 +8,8 @@ var ME=null,LOD={};
 var st=document.createElement('style');
 st.textContent='.card:has(.fqst){flex-wrap:wrap}'
 +'.fqst{flex:0 0 100%;display:block;margin-top:9px}'
-+'.fqstl{display:block;text-align:right;font-size:12.5px;font-weight:700;color:var(--mute);margin:0 0 5px;line-height:1.4}'
-+'.fqbar{display:flex;width:100%;height:8px;border-radius:6px;overflow:hidden;background:var(--card);border:1px solid var(--line)}'
++'.fqstl{display:block;text-align:right;font-size:13px;font-weight:700;color:#5d6f7e;margin:0 0 6px;line-height:1.4}'
++'.fqbar{display:flex;width:100%;height:10px;border-radius:999px;overflow:hidden;background:#fff;border:1px solid #cbd5e1}'
 +'.fqbar i{display:block;height:100%;width:0;transition:width .35s}'
 +'.fqok{background:#16a34a}.fqno{background:#dc2626}'
 +'.pbar,.ptr{display:none!important}';
