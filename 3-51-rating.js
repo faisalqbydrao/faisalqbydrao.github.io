@@ -30,6 +30,7 @@ st.textContent='#fqr{margin:26px 0 18px;padding:16px;border:1px solid var(--line
 document.head.appendChild(st);
 var S=window.__fqrS=window.__fqrS||{c:null,mine:null,owner:false,sent:0,busy:0};
 var LB={5:['Excellent','ممتاز'],4:['Very good','جيد جدا'],3:['Good','جيد'],2:['Fair','مقبول'],1:['Poor','ضعيف']};
+function setMsg(t,c){S.msg=[t,c];var m=document.getElementById('fqrm');if(m){m.style.color=c;m.textContent=t}}
 function render(){
  var sec=document.getElementById('fqr');if(!sec)return;
  var c=S.c||{1:0,2:0,3:0,4:0,5:0},h='';
@@ -43,9 +44,9 @@ function render(){
   h+='<textarea id="fqrt" maxlength="1000" placeholder="'+T('Write a note for Dr A.O (private, only he can read it)','اكتب ملاحظة للدكتور (خاصة، هو بس اللي يقراها)')+'"></textarea>';
   h+='<button type="button" class="sd" id="fqrs">'+T('Send','إرسال')+'</button><div class="ms" id="fqrm"></div>';
  }
- var keep=document.getElementById('fqrt'),kv=keep?keep.value:'';
  sec.dir=ar()?'rtl':'ltr';sec.innerHTML=h;
- var t2=document.getElementById('fqrt');if(t2&&kv)t2.value=kv;
+ var t2=document.getElementById('fqrt');if(t2&&S.draft)t2.value=S.draft;
+ var m2=document.getElementById('fqrm');if(m2&&S.msg){m2.style.color=S.msg[1];m2.textContent=S.msg[0]}
 }
 function load(){var t=tok();if(!t)return;rpc('rating_summary',{t:t}).then(function(r){if(r&&r.ok){S.c=r.c;S.mine=r.mine;S.owner=!!r.owner;render()}}).catch(function(){})}
 function mount(){
@@ -54,18 +55,19 @@ function mount(){
   if(document.getElementById('fqr'))return;
   var lay=document.querySelector('#app .lay')||document.getElementById('app');if(!lay)return;
   var sec=document.createElement('section');sec.id='fqr';lay.appendChild(sec);
+  sec.oninput=function(ev){if(ev.target.id==='fqrt')S.draft=ev.target.value};
   sec.onclick=function(ev){
    var b=ev.target.closest&&ev.target.closest('.rr');
    if(b&&!S.owner){var n=+b.dataset.n,t=tok();S.mine=n;render();rpc('rate_site',{t:t,s:n}).then(function(){load()}).catch(function(){});return}
    if(ev.target.id==='fqrs'){
-    var ta=document.getElementById('fqrt'),m=document.getElementById('fqrm'),txt=(ta.value||'').trim();
-    if(!txt){m.style.color='#b91c1c';m.textContent=T('Write something first.','اكتب ملاحظتك الأول.');return}
-    ev.target.disabled=true;
+    var ta=document.getElementById('fqrt'),txt=(ta.value||'').trim();S.msg=null;
+    if(!txt){setMsg(T('Write something first.','اكتب ملاحظتك الأول.'),'#b91c1c');return}
+    var btn=ev.target;btn.disabled=true;
     rpc('send_feedback',{t:tok(),b:txt}).then(function(r){
      ev.target.disabled=false;
-     if(r&&r.ok){ta.value='';m.style.color='#15803d';m.textContent=T('Sent. Thank you!','تم الإرسال. شكرا ليك!')}
-     else{m.style.color='#b91c1c';m.textContent=r&&r.error==='limit'?T('You reached the message limit.','وصلت للحد الأقصى من الرسائل.'):T('Could not send. Try again.','تعذر الإرسال. حاول تاني.')}
-    }).catch(function(){ev.target.disabled=false;m.style.color='#b91c1c';m.textContent=T('Connection error.','مشكلة في الاتصال.')});
+     if(r&&r.ok){S.draft='';var t3=document.getElementById('fqrt');if(t3)t3.value='';setMsg(T('Sent. Thank you!','تم الإرسال. شكرا ليك!'),'#15803d')}
+     else{setMsg(r&&r.error==='limit'?T('You reached the message limit.','وصلت للحد الأقصى من الرسائل.'):T('Could not send. Try again.','تعذر الإرسال. حاول تاني.'),'#b91c1c')}
+    }).catch(function(){ev.target.disabled=false;setMsg(T('Connection error.','مشكلة في الاتصال.'),'#b91c1c')});
    }
   };
   render();load();
