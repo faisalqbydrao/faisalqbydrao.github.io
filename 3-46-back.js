@@ -52,7 +52,18 @@ try{
     nw.insertBefore(b,nw.firstChild);
   }
   var _r=window.render;
-  window.render=render=function(){ var r=_r.apply(this,arguments); addBtn(); return r; };
+  window.render=render=function(){ var r=_r.apply(this,arguments); addBtn(); fixSel(); return r; };
+  // Mock A/B: highlight only the option the student chose (not the correct one too).
+  function fixSel(){
+    try{
+      if(String(cur)!=='MA'&&String(cur)!=='MB')return;
+      var c=document.querySelectorAll('.qg .qn'),k=-1;
+      for(var i=0;i<c.length;i++)if(c[i].classList.contains('cu')){k=i;break}
+      if(k<0||typeof ans==='undefined'||ans[k]===undefined)return;
+      var o=document.querySelectorAll('#app button.opt');
+      for(var j=0;j<o.length;j++)if(j!==ans[k])o[j].classList.remove('sel');
+    }catch(e){}
+  }
   addBtn();
 }catch(e){console.error('back',e)}
 })();
