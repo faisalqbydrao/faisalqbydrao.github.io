@@ -130,11 +130,16 @@ function place(){
  var have=document.getElementById('fqv1y')&&document.getElementById('fqvhsf1')&&document.getElementById('fqvhsf2');
  if(have&&have.isConnected)return; // already placed: never rebuild
  var els=[['fqvhsf1',hsfHTML(OPEN.fqvhsf1)],['fqvhsf2',hsf2HTML()],['fqv1y',yearHTML(OPEN.fqv1y)]];
- var r=document.getElementById('fqr'), anchor=(r&&r.parentNode)?r:null;
+ // top level on the home page: after the 1st-year card, before the rating box when it is there
+ var anchor=null;
+ for(var i=0;i<mc.children.length;i++){
+  var c=mc.children[i];
+  if(/Rate DR AO|قيم موقع/.test(c.textContent||'')){anchor=c;break;}
+ }
  els.forEach(function(pair){
   var el=html(pair[1]);
   if(pair[0]!=='fqvhsf2')keepOpen(el,pair[0]);
-  if(anchor)anchor.parentNode.insertBefore(el,anchor);else mc.appendChild(el);
+  if(anchor&&anchor.parentNode===mc)mc.insertBefore(el,anchor);else mc.appendChild(el);
  });
 }
 function html(s){var d=document.createElement('div');d.innerHTML=s;return d.firstChild}
