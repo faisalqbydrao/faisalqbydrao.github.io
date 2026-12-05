@@ -66,7 +66,7 @@ function hsfHTML(open){
 
 var st=document.createElement('style');
 st.textContent=
- 'details.g.v{--c:#b8860b}'
+ 'details.g.v{--c:#2ee06b}'
 +'.fqv-wrap{padding:4px 2px 10px}'
 +'.fqv-gh{margin:14px 2px 8px;font-weight:700;font-size:14px;color:var(--mute)}'
 +'.fqv-slot{width:100%;aspect-ratio:910/1600;border:1.5px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;background:#f7fafb;color:var(--mute);font-size:13px}'
