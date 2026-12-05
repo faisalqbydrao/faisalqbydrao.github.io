@@ -35,13 +35,20 @@ function folder(id,icon,title,cards,openFlag){
  return '<details class="g v" id="'+id+'"><summary class="gs"><span class="ci">'+icon+'</span><span>'+title+'</span></summary>'
  +'<div class="fqv-wrap"><div class="fqv-grid">'+cards.map(cardHTML).join('')+'</div></div></details>';
 }
-var HSF2CH=[18,19,20,21,22,23,24,26,28]; // HSF 2 chapter numbers, from the page's own list
+var HSF2CH=[18,19,20,21,22,23,24,26,28]; // HSF 2 chapters, from the page's own list
+var HSF2LAB=[1,2,3,4,5,6,7,8,9,10];       // HSF 2 labs
+function slotCard(en,arName){
+ return '<div class="fqv-card"><div class="fqv-slot">'+T('Soon','قريبًا')+'</div>'
+ +'<div class="fqv-name">'+T(en,arName)+'</div></div>';
+}
 function hsf2HTML(){
- var chips=HSF2CH.map(function(n){
-  return '<div class="fqv-chip">'+T('Chapter '+n,'الفصل '+n)+'</div>';
- }).join('');
+ var ch=HSF2CH.map(function(n){return slotCard('Chapter '+n,'الفصل '+n)}).join('');
+ var lab=HSF2LAB.map(function(n){return slotCard('Lab '+n,'لاب '+n)}).join('');
  return '<details class="g v" id="fqvhsf2"><summary class="gs"><span class="ci">'+ICOV+'</span><span>'+T('Explanation videos for HSF2','فيديوهات الشرح · HSF2')+'</span></summary>'
- +'<div class="fqv-wrap"><div class="fqv-chips">'+chips+'</div></div></details>';
+ +'<div class="fqv-wrap">'
+ +'<div class="fqv-gh">'+T('HSF 2 · Chapters','HSF 2 · الفصول')+'</div><div class="fqv-grid">'+ch+'</div>'
+ +'<div class="fqv-gh">'+T('HSF 2 · Labs','HSF 2 · اللابات')+'</div><div class="fqv-grid">'+lab+'</div>'
+ +'</div></details>';
 }
 function yearHTML(open){return folder('fqv1y',ICOB,T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى'),BLOCKS,open)}
 function hsfHTML(open){return folder('fqvhsf1',ICOV,T('Explanation videos for HSF1','فيديوهات الشرح · HSF1'),chapterCards(),open)}
@@ -50,8 +57,8 @@ var st=document.createElement('style');
 st.textContent=
  'details.g.v{--c:#b8860b}'
 +'.fqv-wrap{padding:4px 2px 10px}'
-+'.fqv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding:2px 0 6px}'
-+'.fqv-chip{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;font-size:14.5px;color:#12263a}'
++'.fqv-gh{margin:14px 2px 8px;font-weight:700;font-size:14px;color:var(--mute)}'
++'.fqv-slot{width:100%;aspect-ratio:910/1600;border:1.5px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;background:#f7fafb;color:var(--mute);font-size:13px}'
 +'.fqv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}'
 +'@media(min-width:700px){.fqv-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}'
 +'.fqv-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}'
