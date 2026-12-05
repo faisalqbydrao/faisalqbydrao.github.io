@@ -101,15 +101,23 @@ function setName(k){
  if(p.length>1)return setName(p[0])+' · '+p[1];
  return k;
 }
+var IDX={};
+function idxFor(k,b){
+ var c=IDX[k];if(c&&c.arr===b)return c.list;
+ var list=[];b.forEach(function(item,i){if(!item||!item.q)return;
+  list.push({i:i,item:item,hay:(item.q+' '+(item.o||[]).join(' ')).toLowerCase()})});
+ IDX[k]={arr:b,list:list};return list;
+}
 function scan(q){
  var out=[],ql=q.toLowerCase(),seen=0;
- Object.keys(BANK).forEach(function(k){var b=BANK[k];if(!isA(b))return;
-  b.forEach(function(item,i){
-   if(!item||!item.q)return;
-   var hay=(item.q+' '+(item.o||[]).join(' ')).toLowerCase();
-   if(hay.indexOf(ql)<0)return;seen++;
-   if(out.length<40)out.push({k:k,i:i,item:item});
-  });
+ Object.keys(BANK).forEach(function(k){
+  if(k.indexOf('|')>0)return;
+  var b=BANK[k];if(!isA(b))return;
+  var list=idxFor(k,b);
+  for(var n=0;n<list.length;n++){var e=list[n];
+   if(e.hay.indexOf(ql)<0)continue;seen++;
+   if(out.length<40)out.push({k:k,i:e.i,item:e.item});
+  }
  });
  return {list:out,total:seen};
 }
@@ -133,7 +141,7 @@ function draw(q){
  });
  box.innerHTML=h+note;
 }
-var LASTQ='';
+var LASTQ='',FOC=false;
 function fill(){
  if(typeof v==='undefined'||v!=='home')return;
  var main=document.querySelector('.mainc');if(!main)return;
@@ -147,8 +155,11 @@ function fill(){
  host.parentNode.insertBefore(d,host);
  var inp=d.querySelector('input');
  inp.value=LASTQ;
+ inp.addEventListener('focus',function(){FOC=true});
+ inp.addEventListener('blur',function(){FOC=false});
  inp.addEventListener('input',function(){LASTQ=inp.value.trim();draw(LASTQ)});
  if(LASTQ)draw(LASTQ);
+ if(FOC){try{inp.focus();inp.setSelectionRange(LASTQ.length,LASTQ.length)}catch(e){}}
 }
 // ---------- 4) Arabic question counter reads left-to-right ----------
 function ltr(h){return String(h).replace(/(\d+)\s*\/\s*(\d+)/g,'<span dir="ltr" style="unicode-bidi:isolate">$1 / $2</span>')
@@ -165,6 +176,15 @@ function fixScore(){
   p.innerHTML=h.replace(/(\d+)\s*\/\s*(\d+)/g,'<span dir="ltr" style="unicode-bidi:isolate">$1 / $2</span>');
  });
 }
+try{
+ var _app=document.getElementById('app');
+ if(_app&&window.MutationObserver){
+  var _mo=new MutationObserver(function(){
+   try{if(typeof v!=='undefined'&&v=='home'&&!document.getElementById('fqsearch')){fill();deco()}}catch(e){}
+  });
+  _mo.observe(_app,{childList:true,subtree:true});
+ }
+}catch(e){console.error('mo',e)}
 ready();
 var _gs=setInterval(function(){if(gateSec())clearInterval(_gs)},200);
 setInterval(function(){try{deco();fill();fixScore();gateSec()}catch(e){}},1500);
