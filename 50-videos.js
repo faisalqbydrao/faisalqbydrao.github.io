@@ -14,9 +14,13 @@ function cards(term,list,prefix){var r=[];list.forEach(function(n){
  var en=term[0]+' '+n,arN=term[1]+' '+n;
  r.push({img:'ad-'+prefix+'-'+term[2]+n+'.jpg',en:en,ar:arN,tag:en+' ('+prefix.toUpperCase().replace('HSF','HSF ')+')'});
 });return r}
+var BLOCKS=[
+ {img:'ad-blk-fnd.jpg',en:'FND block 111',ar:'بلوك FND 111'},
+ {img:'ad-blk-cvp.jpg',en:'CVP block 112',ar:'بلوك CVP 112'},
+ {img:'ad-blk-renal.jpg',en:'Renal block 123',ar:'بلوك Renal 123'}
+];
 var GROUPS=[
- {h:['HSF 1 · Chapters','HSF 1 · الفصول'],c:cards(['Chapter','الفصل','ch'],HSF1CH,'hsf1')},
- {h:['HSF 1 · Labs','HSF 1 · اللابات'],c:cards(['Lab','لاب','lab'],[1,2,3,4,5,6,7,8],'hsf1')}
+ {h:['HSF 1 · Chapters','HSF 1 · الفصول'],c:cards(['Chapter','الفصل','ch'],HSF1CH,'hsf1')}
 ];
 function msg(tag){return 'مرحبًا دكتور AO، أريد طلب فيديوهات شرح «'+tag+'» ومعرفة السعر.'}
 function cardHTML(x){
@@ -26,12 +30,19 @@ function cardHTML(x){
  +'<div class="fqv-hint">'+T('Tap the poster to see it larger','اضغط على الصورة لتكبيرها')+'</div>'
  +'<a class="fqv-cta" href="https://wa.me/'+FQV_WA+'?text='+encodeURIComponent(msg(x.tag))+'" target="_blank" rel="noopener">'+WAICON+'<span>'+T('Tap here to order the videos & see the price','اضغط هنا لطلب الفيديوهات ومعرفة السعر')+'</span></a></div>';
 }
+function blockHTML(x){
+ var nm=T(x.en,x.ar);
+ return '<div class="fqv-card"><img class="fqv-shot" src="'+x.img+'" alt="'+x.en+'" loading="lazy" data-full="'+x.img+'">'
+ +'<div class="fqv-name">'+nm+'</div>'
+ +'<div class="fqv-hint">'+T('Tap the poster to see it larger','اضغط على الصورة لتكبيرها')+'</div>'
+ +'<a class="fqv-cta" href="https://wa.me/'+FQV_WA+'?text='+encodeURIComponent('مرحبًا دكتور AO، أريد فيديوهات شرح «'+x.en+'» ومعرفة السعر.')+'" target="_blank" rel="noopener">'+WAICON+'<span>'+T('Tap here to order the videos & see the price','اضغط هنا لطلب الفيديوهات ومعرفة السعر')+'</span></a></div>';
+}
 function sectionHTML(){
  var g='';
  GROUPS.forEach(function(gr){
   g+='<div class="fqv-gh">'+T(gr.h[0],gr.h[1])+'</div><div class="fqv-grid">'+gr.c.map(cardHTML).join('')+'</div>';
  });
- return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary><div class="fqv-wrap"><div class="fqv-year">'+T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى')+'</div>'+g+'</div></details>';
+ return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary><div class="fqv-wrap"><details class="fqv-yb"><summary>'+T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى')+'</summary><div class="fqv-blocks">'+BLOCKS.map(blockHTML).join('')+'</div></details>'+g+'</div></details>';
 }
 // --- big view: tap any poster to open it full screen ---
 function lb(){
@@ -67,7 +78,12 @@ var st=document.createElement('style');
 st.textContent=
  'details.g.v{--c:#b8860b}'
 +'.fqv-wrap{padding:4px 2px 10px}'
-+'.fqv-year{margin:2px 2px 10px;padding:10px 12px;border:1px solid rgba(184,134,11,.45);background:linear-gradient(180deg,#fdf7e8,#fbf0d8);color:#12233a;border-radius:12px;text-align:center;font-weight:700;font-size:14.5px}'
++'.fqv-yb{margin:2px 2px 10px;border:1px solid rgba(184,134,11,.45);background:linear-gradient(180deg,#fdf7e8,#fbf0d8);border-radius:12px;overflow:hidden}'
++'.fqv-yb>summary{cursor:pointer;list-style:none;padding:11px 12px;color:#12233a;text-align:center;font-weight:700;font-size:14.5px;display:flex;align-items:center;justify-content:center;gap:8px}'
++'.fqv-yb>summary::-webkit-details-marker{display:none}'
++'.fqv-yb>summary::after{content:"\\25BE";font-size:12px;color:#9a6d12;transition:transform .2s}'
++'.fqv-yb[open]>summary::after{transform:rotate(180deg)}'
++'.fqv-blocks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;padding:4px 10px 12px}'
 +'.fqv-gh{margin:14px 2px 8px;font-weight:700;font-size:14px;color:var(--mute)}'
 +'.fqv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}'
 +'@media(min-width:700px){.fqv-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}'
