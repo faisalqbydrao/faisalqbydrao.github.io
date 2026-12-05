@@ -88,8 +88,8 @@ function gateSec(){try{
   var w=function(b){var bk=String(b).split('|')[0];
    if(window.lzGate&&!lzHas(bk))return window.lzGate(bk,function(){window.openSec(b)});
    return o.apply(this,arguments)};
-  w.__lzg=1;window.openSec=openSec=w}
-}catch(e){console.error('lzsec',e)}}
+  w.__lzg=1;window.openSec=openSec=w;return true}
+}catch(e){console.error('lzsec',e)}return false}
 
 // ---------- 2) search the question bank ----------
 var LABEL={'R':'Renal block','F':'FND block 111','C':'CVP block 112'};
@@ -165,7 +165,8 @@ function fixScore(){
   p.innerHTML=h.replace(/(\d+)\s*\/\s*(\d+)/g,'<span dir="ltr" style="unicode-bidi:isolate">$1 / $2</span>');
  });
 }
-ready();gateSec();
+ready();
+var _gs=setInterval(function(){if(gateSec())clearInterval(_gs)},200);
 setInterval(function(){try{deco();fill();fixScore();gateSec()}catch(e){}},1500);
 if(typeof v!=='undefined'&&v=='home'){deco();fill()}
 }catch(e){console.error('continue/search',e)}})();
