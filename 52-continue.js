@@ -179,8 +179,14 @@ function fixScore(){
 try{
  var _app=document.getElementById('app');
  if(_app&&window.MutationObserver){
+  var _moBusy=false;
   var _mo=new MutationObserver(function(){
-   try{if(typeof v!=='undefined'&&v=='home'&&!document.getElementById('fqsearch')){fill();deco()}}catch(e){}
+   if(_moBusy)return;
+   try{
+    if(typeof v!=='undefined'&&v=='home'&&!document.getElementById('fqsearch')){
+     _moBusy=true;fill();_moBusy=false;
+    }
+   }catch(e){_moBusy=false}
   });
   _mo.observe(_app,{childList:true,subtree:true});
  }
