@@ -35,9 +35,13 @@ function folder(id,icon,title,cards,openFlag){
  return '<details class="g v" id="'+id+'"><summary class="gs"><span class="ci">'+icon+'</span><span>'+title+'</span></summary>'
  +'<div class="fqv-wrap"><div class="fqv-grid">'+cards.map(cardHTML).join('')+'</div></div></details>';
 }
+var HSF2CH=[18,19,20,21,22,23,24,26,28]; // HSF 2 chapter numbers, from the page's own list
 function hsf2HTML(){
+ var chips=HSF2CH.map(function(n){
+  return '<div class="fqv-chip">'+T('Chapter '+n,'الفصل '+n)+'</div>';
+ }).join('');
  return '<details class="g v" id="fqvhsf2"><summary class="gs"><span class="ci">'+ICOV+'</span><span>'+T('Explanation videos for HSF2','فيديوهات الشرح · HSF2')+'</span></summary>'
- +'<div class="fqv-wrap"><div class="fqv-empty">'+T('Coming soon','قريبًا')+'</div></div></details>';
+ +'<div class="fqv-wrap"><div class="fqv-chips">'+chips+'</div></div></details>';
 }
 function yearHTML(open){return folder('fqv1y',ICOB,T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى'),BLOCKS,open)}
 function hsfHTML(open){return folder('fqvhsf1',ICOV,T('Explanation videos for HSF1','فيديوهات الشرح · HSF1'),chapterCards(),open)}
@@ -46,7 +50,8 @@ var st=document.createElement('style');
 st.textContent=
  'details.g.v{--c:#b8860b}'
 +'.fqv-wrap{padding:4px 2px 10px}'
-+'.fqv-empty{color:var(--mute);font-size:14px;padding:6px 2px 8px;text-align:center}'
++'.fqv-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;padding:2px 0 6px}'
++'.fqv-chip{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;font-size:14.5px;color:#12263a}'
 +'.fqv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}'
 +'@media(min-width:700px){.fqv-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}'
 +'.fqv-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}'
@@ -106,7 +111,7 @@ function place(){
  var mc=document.querySelector('.mainc');if(!mc)return;
  var have=document.getElementById('fqv1y')&&document.getElementById('fqvhsf1')&&document.getElementById('fqvhsf2');
  if(have&&have.isConnected)return; // already placed: never rebuild
- var els=[['fqv1y',yearHTML(OPEN.fqv1y)],['fqvhsf1',hsfHTML(OPEN.fqvhsf1)],['fqvhsf2',hsf2HTML()]];
+ var els=[['fqvhsf1',hsfHTML(OPEN.fqvhsf1)],['fqvhsf2',hsf2HTML()],['fqv1y',yearHTML(OPEN.fqv1y)]];
  var r=document.getElementById('fqr'), anchor=(r&&r.parentNode)?r:null;
  els.forEach(function(pair){
   var el=html(pair[1]);
