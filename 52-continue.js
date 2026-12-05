@@ -31,10 +31,12 @@ var ME=null;
 function ready(){if(window.__fqRoleP){window.__fqRoleP().then(function(c){if(c&&c.username){ME=c;deco();fill()}}).catch(function(){})}else setTimeout(ready,500)}
 function ld(){if(!ME)return{};try{return JSON.parse(localStorage.getItem('fq_prog_v1_'+ME.username)||'{}')}catch(e){return{}}}
 function isA(x){return Object.prototype.toString.call(x)==='[object Array]'}
-function score(key,p){var b=BANK[key];if(!b||!p||!p.a)return null;var n=0,c=0;
- Object.keys(p.a).forEach(function(i){var q=b[Number(i)];if(!q)return;n++;var cor=q.a;
+function lzHas(k){var d=window.LZD&&window.LZD[k];return !d||(window.lzLoaded&&window.lzLoaded(k))}
+function score(key,p){var b=BANK[key];if(!b||!p||!p.a)return null;var n=0,c=0,ld=lzHas(key),meta=window.LZD&&window.LZD[key];
+ var tot=ld?b.length:(meta?meta.n:b.length);
+ Object.keys(p.a).forEach(function(i){var q=b[Number(i)];if(!q){n++;return}n++;var cor=q.a;
   if(isA(cor)?cor.indexOf(Number(p.a[i]))>=0:Number(p.a[i])===Number(cor))c++});
- return {n:n,c:c,t:b.length}}
+ return {n:n,c:ld?c:null,t:tot}}
 
 // ---------- 3) continue + last score on each card ----------
 function deco(){
@@ -45,7 +47,7 @@ function deco(){
   var key=(m[1]||'').replace(/['"]/g,''),p=A[key],s=p&&!p.del?score(key,p):null;
   var pill=b.querySelector('.st.go');
   var line=b.querySelector('.fqx');
-  var live=s&&s.n>0&&!p.fin, fin=s&&p.fin&&s.n>0;
+  var live=s&&s.n>0&&(!p.fin||s.c===null), fin=s&&p.fin&&s.n>0&&s.c!==null;
   if(!live&&!fin){if(line)line.remove();if(pill)pill.textContent=(typeof t==='function')?t('start'):'Start';return}
   var sig=(live?'c':'s')+s.c+'/'+s.t+'/'+s.n;
   if(line&&line.getAttribute('data-s')===sig)return;
@@ -63,6 +65,8 @@ var _start=window.start;
 if(typeof _start==='function')window.start=start=function(n){
  var fresh=(n===undefined||n===null);
  var key=String(fresh?cur:n);
+ var bkey=key.split('|')[0];
+ if(!fresh&&window.lzGate&&!lzHas(bkey))return window.lzGate(bkey,function(){window.start(n)});
  var p=fresh?null:ld()[key];
  var out=_start.apply(this,arguments);
  if(p&&!p.del&&!p.fin&&p.a&&Object.keys(p.a).length>0&&typeof D!=='undefined'&&D&&D.length){
@@ -78,6 +82,14 @@ if(typeof _start==='function')window.start=start=function(n){
  }
  return out;
 };
+function gateSec(){try{
+ if(typeof window.openSec==='function'&&!window.openSec.__lzg){
+  var o=window.openSec;
+  var w=function(b){var bk=String(b).split('|')[0];
+   if(window.lzGate&&!lzHas(bk))return window.lzGate(bk,function(){window.openSec(b)});
+   return o.apply(this,arguments)};
+  w.__lzg=1;window.openSec=openSec=w}
+}catch(e){console.error('lzsec',e)}}
 
 // ---------- 2) search the question bank ----------
 var LABEL={'R':'Renal block','F':'FND block 111','C':'CVP block 112'};
@@ -104,8 +116,11 @@ function scan(q){
 function draw(q){
  var box=document.getElementById('fqres');if(!box)return;
  if(!q||q.length<2){box.innerHTML='';return}
+ var miss=(window.lzMissing?window.lzMissing():[]);
+ if(miss.length)miss.forEach(function(k){window.lzLoad(k).then(function(){if(LASTQ===q)draw(q)})});
+ var note=miss.length?'<p class="fqcnt">'+T('Loading the rest of the question banks so they can be searched too…','بنجهّز باقي بنوك الأسئلة عشان تتفحص كمان…')+'</p>':'';
  var r=scan(q);
- if(!r.total){box.innerHTML='<p class="fqcnt">'+T('No question matches that word.','مفيش سؤال فيه الكلمة دي.')+'</p>';return}
+ if(!r.total){box.innerHTML=miss.length?note:'<p class="fqcnt">'+T('No question matches that word.','مفيش سؤال فيه الكلمة دي.')+'</p>';return}
  var h='<p class="fqcnt">'+T(r.total+' matching question'+(r.total==1?'':'s'),r.total+' سؤال مطابق')+(r.total>40?T(' · first 40 shown',' · أول 40 ظاهر'):'')+'</p>';
  r.list.forEach(function(x){
   var qq=x.item,o=qq.o||[],cor=qq.a;
@@ -116,7 +131,7 @@ function draw(q){
   h+='<details><summary><span class="fqk">'+setName(x.k)+' · '+T('Q','س')+' '+(x.i+1)+'</span>'+qq.q+'</summary>'+opts
    +'<span class="fqrs">'+T('Correct answer','الإجابة الصحيحة')+': '+'ABCDE'[isA(cor)?cor[0]:cor]+'</span></details>';
  });
- box.innerHTML=h;
+ box.innerHTML=h+note;
 }
 var LASTQ='';
 function fill(){
@@ -150,7 +165,7 @@ function fixScore(){
   p.innerHTML=h.replace(/(\d+)\s*\/\s*(\d+)/g,'<span dir="ltr" style="unicode-bidi:isolate">$1 / $2</span>');
  });
 }
-ready();
-setInterval(function(){try{deco();fill();fixScore()}catch(e){}},1500);
+ready();gateSec();
+setInterval(function(){try{deco();fill();fixScore();gateSec()}catch(e){}},1500);
 if(typeof v!=='undefined'&&v=='home'){deco();fill()}
 }catch(e){console.error('continue/search',e)}})();

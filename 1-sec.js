@@ -7,7 +7,8 @@ var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 var SRC={F:function(){return window.FND_D},C:function(){return window.CVP_D},R:function(){return BR}};
 var SS={F:SUBJ.FS,C:SUBJ.CS,R:SUBJ.RS};
 // build subject banks
-Object.keys(SRC).forEach(function(k){var d=SRC[k](),s=SS[k];BANK[k]=d;ORD.forEach(function(sb){var a=[];d.forEach(function(q,i){if(s[i]==sb)a.push(Object.assign({},q,{n:a.length+1}))});if(a.length)BANK[k+'|'+sb]=a})});
+window.__mkBank=function(k){var d=SRC[k](),s=SS[k];if(!d||!d.length||!s)return;BANK[k]=d;ORD.forEach(function(sb){var a=[];d.forEach(function(q,i){if(s[i]==sb)a.push(Object.assign({},q,{n:a.length+1}))});if(a.length)BANK[k+'|'+sb]=a})};
+Object.keys(SRC).forEach(function(k){window.__mkBank(k)});
 // results title
 var rs=res.toString();
 if(rs.indexOf('SECT(')<0){var m=rs.match(/\$\{cur==[^\n]*?\}( ?·)/);

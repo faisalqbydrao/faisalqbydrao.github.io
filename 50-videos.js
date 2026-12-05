@@ -50,7 +50,7 @@ function hsf2HTML(){
  +'<div class="fqv-gh">'+T('HSF 2 · Labs','HSF 2 · اللابات')+'</div><div class="fqv-grid">'+lab+'</div>'
  +'</div></details>';
 }
-function yearHTML(open){return folder('fqv1y',ICOB,T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى'),BLOCKS,open)}
+function yearHTML(open){return folder('fqv1y',ICOV,T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى'),BLOCKS,open)}
 function labCards(){return [1,2,3,4,5,6,7,8].map(function(n){
  return {img:'ad-hsf1-lab'+n+'.jpg',en:'Lab '+n,ar:'لاب '+n,tag:'Lab '+n+' (HSF 1)'};
 })}
