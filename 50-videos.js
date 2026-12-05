@@ -51,7 +51,18 @@ function hsf2HTML(){
  +'</div></details>';
 }
 function yearHTML(open){return folder('fqv1y',ICOB,T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى'),BLOCKS,open)}
-function hsfHTML(open){return folder('fqvhsf1',ICOV,T('Explanation videos for HSF1','فيديوهات الشرح · HSF1'),chapterCards(),open)}
+function labCards(){return [1,2,3,4,5,6,7,8].map(function(n){
+ return {img:'ad-hsf1-lab'+n+'.jpg',en:'Lab '+n,ar:'لاب '+n,tag:'Lab '+n+' (HSF 1)'};
+})}
+function hsfHTML(open){
+ var ch=chapterCards().map(cardHTML).join('');
+ var lab=labCards().map(cardHTML).join('');
+ return '<details class="g v" id="fqvhsf1"><summary class="gs"><span class="ci">'+ICOV+'</span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary>'
+ +'<div class="fqv-wrap">'
+ +'<div class="fqv-gh">'+T('HSF 1 · Chapters','HSF 1 · الفصول')+'</div><div class="fqv-grid">'+ch+'</div>'
+ +'<div class="fqv-gh">'+T('HSF 1 · Labs','HSF 1 · اللابات')+'</div><div class="fqv-grid">'+lab+'</div>'
+ +'</div></details>';
+}
 
 var st=document.createElement('style');
 st.textContent=
