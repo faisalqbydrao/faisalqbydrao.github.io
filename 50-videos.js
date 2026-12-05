@@ -31,7 +31,7 @@ function sectionHTML(){
  GROUPS.forEach(function(gr){
   g+='<div class="fqv-gh">'+T(gr.h[0],gr.h[1])+'</div><div class="fqv-grid">'+gr.c.map(cardHTML).join('')+'</div>';
  });
- return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary><div class="fqv-wrap">'+g+'</div></details>';
+ return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary><div class="fqv-wrap"><div class="fqv-year">'+T('Explanation videos for 1st year','فيديوهات شرح للسنة الأولى')+'</div>'+g+'</div></details>';
 }
 // --- big view: tap any poster to open it full screen ---
 function lb(){
@@ -67,6 +67,7 @@ var st=document.createElement('style');
 st.textContent=
  'details.g.v{--c:#b8860b}'
 +'.fqv-wrap{padding:4px 2px 10px}'
++'.fqv-year{margin:2px 2px 10px;padding:10px 12px;border:1px solid rgba(184,134,11,.45);background:linear-gradient(180deg,#fdf7e8,#fbf0d8);color:#12233a;border-radius:12px;text-align:center;font-weight:700;font-size:14.5px}'
 +'.fqv-gh{margin:14px 2px 8px;font-weight:700;font-size:14px;color:var(--mute)}'
 +'.fqv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}'
 +'@media(min-width:700px){.fqv-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}'
