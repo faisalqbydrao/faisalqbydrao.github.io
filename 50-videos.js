@@ -21,8 +21,9 @@ var GROUPS=[
 function msg(tag){return 'مرحبًا دكتور AO، أريد طلب فيديوهات شرح «'+tag+'» ومعرفة السعر.'}
 function cardHTML(x){
  var nm=T(x.en,x.ar);
- return '<div class="fqv-card"><img src="'+x.img+'" alt="'+x.en+'" loading="lazy">'
+ return '<div class="fqv-card"><img class="fqv-shot" src="'+x.img+'" alt="'+x.en+'" loading="lazy" data-full="'+x.img+'">'
  +'<div class="fqv-name">'+nm+'</div>'
+ +'<div class="fqv-hint">'+T('Tap the poster to see it larger','اضغط على الصورة لتكبيرها')+'</div>'
  +'<a class="fqv-cta" href="https://wa.me/'+FQV_WA+'?text='+encodeURIComponent(msg(x.tag))+'" target="_blank" rel="noopener">'+WAICON+'<span>'+T('Tap here to order the videos & see the price','اضغط هنا لطلب الفيديوهات ومعرفة السعر')+'</span></a></div>';
 }
 function sectionHTML(){
@@ -32,6 +33,36 @@ function sectionHTML(){
  });
  return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos','فيديوهات الشرح')+'</span></summary><div class="fqv-wrap">'+g+'</div></details>';
 }
+// --- big view: tap any poster to open it full screen ---
+function lb(){
+ var o=document.getElementById('fqv-lb');
+ if(o)return o;
+ o=document.createElement('div');o.id='fqv-lb';
+ o.innerHTML='<img alt=""><button type="button" class="fqv-lb-x" aria-label="close">\u2715</button><div class="fqv-lb-t"></div>';
+ document.body.appendChild(o);
+ return o;
+}
+function openLB(src,alt){
+ var o=lb();var im=o.querySelector('img');
+ im.src=src;im.alt=alt||'';
+ o.querySelector('.fqv-lb-t').textContent=T('Tap anywhere to close','اضغط في أي مكان للإغلاق');
+ o.classList.add('on');
+ document.documentElement.style.overflow='hidden';
+}
+function closeLB(){
+ var o=document.getElementById('fqv-lb');
+ if(!o)return;
+ o.classList.remove('on');
+ o.querySelector('img').removeAttribute('src');
+ document.documentElement.style.overflow='';
+}
+document.addEventListener('click',function(e){
+ var t=e.target;if(!t)return;
+ if(t.id==='fqv-lb'||(t.parentNode&&t.parentNode.id==='fqv-lb'&&t.tagName!=='BUTTON')){closeLB();return;}
+ if(t.classList&&t.classList.contains('fqv-lb-x')){closeLB();return;}
+ if(t.classList&&t.classList.contains('fqv-shot')){openLB(t.getAttribute('data-full')||t.src,t.alt);}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'||e.keyCode===27)closeLB()});
 var st=document.createElement('style');
 st.textContent=
  'details.g.v{--c:#b8860b}'
@@ -41,6 +72,13 @@ st.textContent=
 +'@media(min-width:700px){.fqv-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}'
 +'.fqv-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:8px}'
 +'.fqv-card img{width:100%;border-radius:9px;display:block;aspect-ratio:910/1600;object-fit:cover;background:#0a142e}'
++'\n.fqv-shot{cursor:zoom-in}'
++'.fqv-hint{margin-top:-2px;font-size:11.5px;color:var(--mute);text-align:center}'
++'#fqv-lb{position:fixed;inset:0;background:rgba(6,14,30,.95);display:none;align-items:center;justify-content:center;z-index:2147483000;padding:10px;cursor:zoom-out}'
++'#fqv-lb.on{display:flex}'
++'#fqv-lb img{max-width:100%;max-height:96vh;width:auto;height:auto;border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.5)}'
++'#fqv-lb .fqv-lb-x{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:999px;width:40px;height:40px;font-size:19px;line-height:1;cursor:pointer}'
++'#fqv-lb .fqv-lb-t{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#e7eefc;font-size:12.5px;opacity:.85}'
 +'.fqv-name{text-align:center;font-weight:700;font-size:15px;color:#12263a}'
 +'.fqv-cta{display:flex;align-items:center;justify-content:center;gap:7px;background:linear-gradient(90deg,#ecc987,#f7d677 45%,#ecc987);color:#12233d;border-radius:10px;padding:9px 6px;font-size:12.5px;font-weight:700;text-decoration:none;text-align:center;line-height:1.35}'
 +'.fqv-cta svg{width:17px;height:17px;fill:#12233d;flex:none}'
