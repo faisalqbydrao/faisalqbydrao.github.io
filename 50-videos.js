@@ -41,8 +41,11 @@ function slotCard(en,arName){
  return '<div class="fqv-card"><div class="fqv-slot">'+T('Soon','قريبًا')+'</div>'
  +'<div class="fqv-name">'+T(en,arName)+'</div></div>';
 }
+function hsf2chCards(){return HSF2CH.map(function(n){
+ return {img:'ad-hsf2-ch'+n+'.jpg',en:'Chapter '+n,ar:'الفصل '+n,tag:'Chapter '+n+' (HSF 2)'};
+})}
 function hsf2HTML(){
- var ch=HSF2CH.map(function(n){return slotCard('Chapter '+n,'الفصل '+n)}).join('');
+ var ch=hsf2chCards().map(cardHTML).join('');
  var lab=HSF2LAB.map(function(n){return slotCard('Lab '+n,'لاب '+n)}).join('');
  return '<details class="g v" id="fqvhsf2"><summary class="gs"><span class="ci">'+ICOV+'</span><span>'+T('Explanation videos for HSF2','فيديوهات الشرح · HSF2')+'</span></summary>'
  +'<div class="fqv-wrap">'
