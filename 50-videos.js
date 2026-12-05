@@ -31,7 +31,7 @@ function sectionHTML(){
  GROUPS.forEach(function(gr){
   g+='<div class="fqv-gh">'+T(gr.h[0],gr.h[1])+'</div><div class="fqv-grid">'+gr.c.map(cardHTML).join('')+'</div>';
  });
- return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos','فيديوهات الشرح')+'</span></summary><div class="fqv-wrap">'+g+'</div></details>';
+ return '<details class="g v" id="fqvideos"><summary class="gs"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="15" height="14" rx="3"/><path d="M17.5 10.5l4-2.5v8l-4-2.5"/></svg></span><span>'+T('Explanation videos for HSF1','فيديوهات الشرح · HSF1')+'</span></summary><div class="fqv-wrap">'+g+'</div></details>';
 }
 // --- big view: tap any poster to open it full screen ---
 function lb(){
