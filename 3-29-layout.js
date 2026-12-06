@@ -25,4 +25,4 @@ window.chc=chc=function(n){var h=o(n);if(!IM[n])return h;return h.replace(/<span
 if(typeof v!=='undefined'&&v=='home')render();
 })();
 
-var s=document.createElement('script');s.src='35-1-voice.js';document.head.appendChild(s);
+var s=document.createElement('script');s.src='35-1-voice.js?v=2';document.head.appendChild(s);
