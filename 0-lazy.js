@@ -40,6 +40,7 @@ function load(k){
   s.onload=function(){
    ST[k]=2;
    try{var d=window[k==='F'?'FND_D':'CVP_D'];if(d){BANK[k]=d;if(window.__mkBank)window.__mkBank(k)}}catch(e){console.error('lzset',e)}
+   try{if(window.__fqCvpFix)window.__fqCvpFix()}catch(e){}
    try{if(typeof render==='function')render()}catch(e){}
    res();
   };
