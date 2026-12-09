@@ -1,12 +1,12 @@
 // Random order of answer choices only (questions stay in normal order), per session, display only.
 // Data, positions, saved progress and correct answers are untouched: every button still sends its
 // original option index, and progress stays keyed by the original question position.
-// Lab Mock A/B are not shuffled.
+// Mocks are not shuffled.
 (function(){
 try{
   if(window.__fqShuf)return; window.__fqShuf=1;
   var perms={};
-  function isMock(){try{return String(cur)==='MA'||String(cur)==='MB'}catch(e){return false}}
+  function isMock(){try{return window.__fqIsMock?window.__fqIsMock(cur):(String(cur)==='MA'||String(cur)==='MB')}catch(e){return false}}
   function shuf(n){var a=[],i,j,t;for(i=0;i<n;i++)a.push(i);for(i=n-1;i>0;i--){j=Math.floor(Math.random()*(i+1));t=a[i];a[i]=a[j];a[j]=t}return a}
   function curIdx(){var c=[].slice.call(document.querySelectorAll('.qg .qn')),i;for(i=0;i<c.length;i++)if(c[i].classList.contains('cu'))return i;return -1}
   function answered(){var n=0,k;for(k=0;k<D.length;k++)if(ans[k]!==undefined)n++;return n}

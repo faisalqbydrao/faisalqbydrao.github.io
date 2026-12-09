@@ -23,7 +23,7 @@ try{
   window.fqBack=function(){
     if(!stack.length)return;
     try{
-      if(v==='quiz'&&(String(cur)==='MA'||String(cur)==='MB')&&!timeup){
+      if(v==='quiz'&&isMock()&&!timeup){
         var arq=(typeof L!=='undefined'&&L=='ar');
         if(!window.confirm(arq?'متأكد إنك عايز تخرج من الامتحان؟':'Are you sure you want to leave the mock exam?'))return;
       }
@@ -40,6 +40,7 @@ try{
     }
     fix(); setTimeout(fix,80);
   };
+  function isMock(){try{return window.__fqIsMock?window.__fqIsMock(cur):(String(cur)==='MA'||String(cur)==='MB')}catch(e){return false}}
   function addBtn(){
     if(v==='home'||!stack.length)return;
     var nw=document.querySelector('#app .nw'); if(!nw||nw.querySelector('.fqback'))return;
@@ -53,10 +54,10 @@ try{
   }
   var _r=window.render;
   window.render=render=function(){ var r=_r.apply(this,arguments); addBtn(); fixSel(); return r; };
-  // Mock A/B: highlight only the option the student chose (not the correct one too).
+  // Mocks: highlight only the option the student chose (not the correct one too).
   function fixSel(){
     try{
-      if(String(cur)!=='MA'&&String(cur)!=='MB')return;
+      if(!isMock())return;
       var c=document.querySelectorAll('.qg .qn'),k=-1;
       for(var i=0;i<c.length;i++)if(c[i].classList.contains('cu')){k=i;break}
       if(k<0||typeof ans==='undefined'||ans[k]===undefined)return;

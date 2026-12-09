@@ -1,11 +1,14 @@
-// Lab Mock A / Lab Mock B: 70-question mock exams, 90 minutes each, no instant feedback,
-// exam closes when the time ends. Self-contained patch.
+// Mock exams: Lab Mock A / Lab Mock B under HSF 1 Labs, Mock Exam A/B/C under HSF 1 Chapters.
+// 70 questions, 90 minutes each, no instant feedback, exam closes when the time ends. Self-contained patch.
 (function(){
 try{
-var META={MA:{t:'Lab Mock A',src:'3-39-mock-a-data.js',v:'MOCKA'},MB:{t:'Lab Mock B',src:'3-39-mock-b-data.js',v:'MOCKB'}};
+var META={MA:{t:'Lab Mock A',src:'3-39-mock-a-data.js',v:'MOCKA'},MB:{t:'Lab Mock B',src:'3-39-mock-b-data.js',v:'MOCKB'},
+XA:{t:'Mock Exam A',src:'3-39-chmock-a-data.js',v:'CHMOCKA'},XB:{t:'Mock Exam B',src:'3-39-chmock-b-data.js',v:'CHMOCKB'},
+XC:{t:'Mock Exam C',src:'3-39-chmock-c-data.js',v:'CHMOCKC'}};
 var TOTAL=90*60;
 var loading={};
 function mk(k){return META[String(k)]||null}
+window.__fqIsMock=function(k){return !!mk(k)};
 var ar=function(){return typeof L!=='undefined'&&L=='ar'};
 var st=document.createElement('style');
 st.textContent='.opt.sel{border-color:var(--acc)!important;background:color-mix(in srgb,var(--acc) 14%,var(--card))!important}'
@@ -37,12 +40,20 @@ function curIdx(){
  return -1;
 }
 try{if(typeof L1!=='undefined'&&L1.indexOf('MA')<0){L1.push('MA');L1.push('MB')}}catch(e){}
+try{if(typeof CH!=='undefined'&&CH.indexOf('XA')<0){CH.push('XA');CH.push('XB');CH.push('XC')}}catch(e){}
 var _lab=lab;
 window.lab=lab=function(n){
  var m=mk(n);
  if(!m)return _lab(n);
  var k=String(n),nq=(BANK[k]&&BANK[k].length)||70;
  return '<button class="card" onclick="start(\''+k+'\')"><span class="cl">'+ico('flask')+'<span><b>'+m.t+'</b><br><span class="mute">'+nq+' '+t('qs')+' · 90 '+(ar()?'دقيقة':'min')+'</span></span></span><span class="st go">'+t('start')+'</span></button>';
+};
+var _chc=chc;
+window.chc=chc=function(n){
+ var m=mk(n);
+ if(!m)return _chc(n);
+ var k=String(n),nq=(BANK[k]&&BANK[k].length)||70;
+ return '<button class="card" onclick="start(\''+k+'\')"><span class="cl">'+ico('flask')+'<span><b>'+m.t+'</b><br><span class="mute">'+nq+' '+t('qs')+' · 90 '+(ar()?'\u062f\u0642\u064a\u0642\u0629':'min')+'</span></span></span><span class="st go">'+t('start')+'</span></button>';
 };
 var _start=start;
 window.start=start=function(n){
@@ -80,14 +91,15 @@ window.quiz=quiz=function(){
  h=h.replace(/<button class="pz"[^>]*>[^<]*<\/button>/,'');
  return h;
 };
-var Q=window.__fqmk={mk:mk,TOTAL:TOTAL,ar:ar};
+var Q=window.__fqmk={mk:mk,TOTAL:TOTAL,ar:ar,keys:Object.keys(META)};
 var _res=res;window.__fqmk._res=_res;
 window.res=res=function(){
  var m=window.__fqmk.mk(cur);
  if(!m)return window.__fqmk._res();
  used=Math.round(window.__fqmk.TOTAL-left);
  var h=window.__fqmk._res();
- h=h.replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MA\b/,m.t).replace(/(Chapter|\u0627\u0644\u0641\u0635\u0644)\s+MB\b/,m.t);
+ var cl=(typeof t==='function')?t('ch'):'Chapter';
+ (window.__fqmk.keys||[]).forEach(function(kk){h=h.replace(new RegExp(cl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s+'+kk+'\\b'),m.t)});
  if(window.timeup)h=h.replace(/<button class="btn" onclick="start\(\)">[^<]*<\/button>/,'<p class="mklk">'+(window.__fqmk.ar()?'الوقت خلص والامتحان اتقفل. تم تسليم إجاباتك تلقائيًا.':'Time is up and the exam is closed. Your answers were submitted automatically.')+'</p>');
  return h;
 };

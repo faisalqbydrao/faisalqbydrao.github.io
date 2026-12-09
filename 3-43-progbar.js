@@ -3,7 +3,8 @@
 // written by 2-prog.js) and compares them with BANK[key][i].a. Never writes progress.
 (function(){try{
 var T=function(e,a){return typeof L!=='undefined'&&L=='ar'?a:e};
-var MOCK={MA:{s:'3-39-mock-a-data.js',v:'MOCKA',n:70},MB:{s:'3-39-mock-b-data.js',v:'MOCKB',n:70}};
+var MOCK={MA:{s:'3-39-mock-a-data.js',v:'MOCKA',n:70},MB:{s:'3-39-mock-b-data.js',v:'MOCKB',n:70},
+XA:{s:'3-39-chmock-a-data.js',v:'CHMOCKA',n:70},XB:{s:'3-39-chmock-b-data.js',v:'CHMOCKB',n:70},XC:{s:'3-39-chmock-c-data.js',v:'CHMOCKC',n:70}};
 var ME=null,LOD={};
 var st=document.createElement('style');
 st.textContent='.card:has(.fqst){flex-wrap:wrap}'

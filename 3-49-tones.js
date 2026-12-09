@@ -1,6 +1,6 @@
 // Instant tap tones in normal chapters: a pleasant "ding" for a correct answer, a short low tone for a wrong one.
 // Generated in the page with WebAudio (no files, no voice). Silent when the header sound button is muted.
-// Lab Mock A/B are skipped. Display/audio only: answers, order and progress are untouched.
+// Mocks are skipped. Display/audio only: answers, order and progress are untouched.
 (function(){
 try{
   if(window.__fqTones)return;
@@ -29,7 +29,7 @@ try{
     else{note(c,233,t,0.26,'sawtooth',0.10,150);note(c,175,t+0.12,0.3,'square',0.07,110)}
     info.n++;info.last=ok?'ding':'fail';info.skipped='';
   }
-  function isMock(){try{return String(cur)==='MA'||String(cur)==='MB'}catch(e){return false}}
+  function isMock(){try{return window.__fqIsMock?window.__fqIsMock(cur):(String(cur)==='MA'||String(cur)==='MB')}catch(e){return false}}
   function curIdx(){var c=[].slice.call(document.querySelectorAll('.qg .qn')),i;for(i=0;i<c.length;i++)if(c[i].classList.contains('cu'))return i;return -1}
   var _p=window.pick;
   window.pick=pick=function(j){
