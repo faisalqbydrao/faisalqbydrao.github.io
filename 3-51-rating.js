@@ -48,7 +48,11 @@ function render(){
  var t2=document.getElementById('fqrt');if(t2&&S.draft)t2.value=S.draft;
  var m2=document.getElementById('fqrm');if(m2&&S.msg){m2.style.color=S.msg[1];m2.textContent=S.msg[0]}
 }
-function load(){var t=tok();if(!t)return;rpc('rating_summary',{t:t}).then(function(r){if(r&&r.ok){S.c=r.c;S.mine=r.mine;S.owner=!!r.owner;render()}}).catch(function(){})}
+var rt=0;
+function load(){var t=tok();
+ if(!t){if(rt++<1200)setTimeout(load,250);return}
+ rpc('rating_summary',{t:t}).then(function(r){if(r&&r.ok){S.c=r.c;S.mine=r.mine;S.owner=!!r.owner;rt=0;render()}else if(rt++<40){setTimeout(load,2000)}}).catch(function(){if(rt++<40)setTimeout(load,2500)})
+}
 function mount(){
  try{
   if(typeof v==='undefined'||v!=='home'){return}
